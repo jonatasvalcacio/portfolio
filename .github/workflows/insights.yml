@@ -1,0 +1,42 @@
+name: Atualizar insights do portfólio
+
+# Coleta GoatCounter + Clarity uma vez por dia e grava os dados criptografados
+# em insights/data.enc no branch publicado pelo GitHub Pages.
+on:
+  schedule:
+    - cron: '17 9 * * *' # 06:17 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: insights
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    env:
+      PAGES_BRANCH: claude/zealous-rubin-fgedbg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PAGES_BRANCH }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Coletar dados
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+          CLARITY_TOKEN: ${{ secrets.CLARITY_TOKEN }}
+          HUB_PASSWORD: ${{ secrets.HUB_PASSWORD }}
+        run: node scripts/insights-collect.mjs
+      - name: Salvar no repositório
+        run: |
+          git config user.name "insights-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add insights/data.enc
+          git diff --cached --quiet && exit 0
+          git commit -m "Atualiza dados do hub de insights"
+          git push origin HEAD:${{ env.PAGES_BRANCH }}

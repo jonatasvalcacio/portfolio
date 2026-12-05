@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Insights — Portfólio</title>
+<link rel="icon" href="../assets/favicon.svg">
+<style>
+@font-face{font-family:Demo;src:url(../assets/fonts/Demo-Light.otf) format("opentype");font-weight:300}
+@font-face{font-family:Demo;src:url(../assets/fonts/Demo-Regular.otf) format("opentype");font-weight:400}
+@font-face{font-family:Demo;src:url(../assets/fonts/Demo-Medium.otf) format("opentype");font-weight:500}
+:root{--ink:#030807;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.1);--paper:#eef1eb;--muted:#8fa39c;--aqua:#49f0cb;--blue:#7fd3ff;--warn:#ffb86b;
+  --font:Demo,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(90% 60% at 10% -10%,#0d2420,transparent 60%),var(--ink);color:var(--paper);font-family:var(--font);font-weight:300;font-size:15px;line-height:1.5}
+.wrap{max-width:1200px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left))}
+h1,h2,h3{font-weight:300;letter-spacing:-.03em;margin:0}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;min-width:0}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:2px;border-radius:8px}
+/* lock */
+.lock{min-height:80vh;display:grid;place-items:center}
+.lock form{width:min(380px,100%);display:grid;gap:14px;text-align:center}
+.lock h1{font-size:34px}
+.lock input{width:100%;padding:14px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);font-size:16px}
+.lock button,.chip{cursor:pointer;border:0;border-radius:999px;padding:12px 20px;background:var(--paper);color:var(--ink);font-weight:500}
+.lock .msg{min-height:1.5em;color:var(--warn);font-size:14px;margin:0}
+/* dashboard */
+header.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+header.top h1{font-size:clamp(30px,4vw,44px)}
+.meta{color:var(--muted);font-size:13px}
+.ranges{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:8px 14px;background:transparent;color:var(--muted);border:1px solid var(--line);font-weight:400}
+.chip[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.kpi b{display:block;font-size:clamp(32px,3.6vw,46px);font-weight:400;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:13px}
+.kpi small{display:block;margin-top:6px;font-size:12px;color:var(--aqua)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.card h3{font-size:18px;margin-bottom:12px}
+.chart{width:100%;height:auto;display:block}
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:14px}
+.bars .lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bars .val{font-variant-numeric:tabular-nums;color:var(--muted)}
+.bars .bar{grid-column:1/-1;height:5px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden}
+.bars .bar i{display:block;height:100%;border-radius:3px;background:var(--aqua)}
+.bars.blue .bar i{background:var(--blue)}
+.empty{color:var(--muted);font-size:14px;margin:0}
+.section-title{margin:28px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.section-title h2{font-size:26px}
+.section-title a{color:var(--blue);font-size:14px}
+.note{color:var(--muted);font-size:12.5px;margin:8px 0 0}
+.warn{border-color:rgba(255,184,107,.4);background:rgba(255,184,107,.08);color:#ffd9b0;font-size:14px;margin-bottom:12px}
+.warn ul{margin:6px 0 0;padding-left:18px}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.grid2,.grid3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="lock" id="lock">
+    <form id="lockForm" autocomplete="off">
+      <p class="eyebrow">Portfólio · área privada</p>
+      <h1>Insights</h1>
+      <input id="pw" type="password" placeholder="Senha do hub" aria-label="Senha do hub" required>
+      <button type="submit">Entrar</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </section>
+
+  <main id="dash" hidden>
+    <header class="top">
+      <div>
+        <p class="eyebrow">Portfólio · Jonatas Valcácio</p>
+        <h1>Insights</h1>
+        <p class="meta" id="updated"></p>
+      </div>
+      <div class="ranges" role="group" aria-label="Período">
+        <button class="chip" data-r="7">7 dias</button>
+        <button class="chip" data-r="30" aria-pressed="true">30 dias</button>
+        <button class="chip" data-r="90">90 dias</button>
+        <button class="chip" data-r="0">Tudo</button>
+      </div>
+    </header>
+
+    <div class="card warn" id="warn" hidden></div>
+
+    <div class="kpis">
+      <div class="card kpi"><b id="kVisits">–</b><span>Visitas ao site</span><small id="kVisitsD"></small></div>
+      <div class="card kpi"><b id="kCases">–</b><span>Cases abertos</span><small id="kCasesD"></small></div>
+      <div class="card kpi"><b id="kContacts">–</b><span>Cliques em contato</span><small id="kContactsD"></small></div>
+      <div class="card kpi"><b id="kConsent">–</b><span>Aceitaram cookies</span><small id="kConsentD"></small></div>
+    </div>
+
+    <div class="card" style="margin-bottom:12px">
+      <h3>Visitas por dia</h3>
+      <svg class="chart" id="chart" viewBox="0 0 800 220" role="img" aria-label="Gráfico de visitas por dia"></svg>
+    </div>
+
+    <div class="grid2">
+      <div class="card"><h3>Cases mais abertos</h3><ul class="bars" id="lCases"></ul></div>
+      <div class="card"><h3>Contatos clicados</h3><ul class="bars" id="lContacts"></ul></div>
+    </div>
+
+    <div class="section-title"><h2>Quem visita</h2><span class="meta">desde o início da coleta</span></div>
+    <div class="grid3">
+      <div class="card"><h3>De onde vieram</h3><ul class="bars blue" id="lRefs"></ul></div>
+      <div class="card"><h3>Aparelho</h3><ul class="bars blue" id="lSizes"></ul></div>
+      <div class="card"><h3>Local</h3><ul class="bars blue" id="lLoc"></ul></div>
+      <div class="card"><h3>Navegador</h3><ul class="bars blue" id="lBrowsers"></ul></div>
+      <div class="card"><h3>Sistema</h3><ul class="bars blue" id="lSystems"></ul></div>
+      <div class="card"><h3>Campanhas</h3><ul class="bars blue" id="lCamp"></ul></div>
+    </div>
+
+    <div class="section-title"><h2>Comportamento · Clarity</h2><a href="https://clarity.microsoft.com/projects/view/zod91erjqn/dashboard" target="_blank" rel="noopener">Ver gravações e mapas de calor ↗</a></div>
+    <div class="kpis">
+      <div class="card kpi"><b id="cSessions">–</b><span>Sessões gravadas</span></div>
+      <div class="card kpi"><b id="cTime">–</b><span>Tempo ativo médio</span></div>
+      <div class="card kpi"><b id="cScroll">–</b><span>Rolagem média da página</span></div>
+      <div class="card kpi"><b id="cRage">–</b><span>Cliques de frustração</span><small id="cRageD"></small></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Sessões por aparelho</h3><ul class="bars blue" id="lCDevice"></ul></div>
+      <div class="card"><h3>Sobre estes números</h3><p class="empty">O Clarity só conta quem aceitou cookies e libera dados de um dia por vez. O hub acumula um registro por dia desde que a coleta começou. Gravações e mapas de calor ficam no painel do Clarity.</p></div>
+    </div>
+  </main>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const nf = n => (n ?? 0).toLocaleString('pt-BR');
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+  async function decrypt(pkg, pw) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: unb64(pkg.salt), iterations: pkg.iter || 210000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(pkg.iv) }, key, unb64(pkg.data));
+    return JSON.parse(new TextDecoder().decode(pt));
+  }
+
+  let D = null, range = 30;
+  const CASE_NAMES = { verus: 'Verus', convencao: 'Convenção Rodrigues', parintins: 'Parintins', bravolt: 'Bravolt', feijao: 'Feijão Autoposto', caloi: 'Caloi', auraz: 'Auraz', cirio: 'Círio de Nazaré' };
+  const CONTACT_NAMES = { whatsapp: 'WhatsApp', behance: 'Behance', instagram: 'Instagram', email: 'E-mail', telefone: 'Telefone', 'copiar-email': 'Copiou o e-mail' };
+
+  $('#lockForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const pw = $('#pw').value, msg = $('#msg');
+    msg.textContent = 'Abrindo…';
+    let pkg;
+    try {
+      const r = await fetch('data.enc?t=' + Date.now(), { cache: 'no-store' });
+      if (!r.ok) throw new Error('nodata');
+      pkg = await r.json();
+    } catch (err) { msg.textContent = 'Ainda não há dados. A primeira coleta roda uma vez por dia ou manualmente pelo GitHub Actions.'; return; }
+    try { D = await decrypt(pkg, pw); } catch (err) { msg.textContent = 'Senha incorreta.'; return; }
+    try { sessionStorage.setItem('hub-pw', pw); } catch (err) {}
+    $('#lock').hidden = true; $('#dash').hidden = false;
+    render();
+  });
+  try { const saved = sessionStorage.getItem('hub-pw'); if (saved) { $('#pw').value = saved; $('#lockForm').requestSubmit(); } } catch (err) {}
+
+  document.querySelectorAll('.chip[data-r]').forEach(b => b.addEventListener('click', () => {
+    range = +b.dataset.r;
+    document.querySelectorAll('.chip[data-r]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    render();
+  }));
+
+  // ---------- helpers ----------
+  const dayKey = d => d.toISOString().slice(0, 10);
+  function days() {
+    const end = new Date(); const start = new Date(D.gc?.range?.start || dayKey(end));
+    const from = range ? new Date(Math.max(start, end - (range - 1) * 864e5)) : start;
+    const out = []; for (let d = new Date(dayKey(from)); d <= end; d = new Date(+d + 864e5)) out.push(dayKey(d));
+    return out;
+  }
+  const hits = () => D.gc?.hits || [];
+  function sumDaily(h, set) { return (h.stats || []).reduce((a, s) => a + (set.has(s.day) ? (s.daily || 0) : 0), 0); }
+  function series(filter, set, list) { const m = Object.fromEntries(list.map(d => [d, 0])); hits().filter(filter).forEach(h => (h.stats || []).forEach(s => { if (s.day in m) m[s.day] += s.daily || 0; })); return list.map(d => m[d]); }
+  function prevSet(list) { const n = list.length, first = new Date(list[0]); const out = []; for (let i = n; i > 0; i--) out.push(dayKey(new Date(+first - i * 864e5))); return new Set(out); }
+  function delta(cur, prev) { if (!range || !prev) return ''; const p = Math.round((cur - prev) / prev * 100); return (p >= 0 ? '▲ ' : '▼ ') + Math.abs(p) + '% vs. período anterior'; }
+  function bars(el, rows, empty = 'Sem dados ainda.') {
+    rows = rows.filter(r => r.count > 0).sort((a, b) => b.count - a.count).slice(0, 8);
+    if (!rows.length) { el.innerHTML = `<li class="empty">${empty}</li>`; return; }
+    const max = rows[0].count;
+    el.innerHTML = rows.map(r => `<li><span class="lbl">${esc(r.name)}</span><span class="val">${nf(r.count)}</span><span class="bar"><i style="width:${(r.count / max * 100).toFixed(1)}%"></i></span></li>`).join('');
+  }
+  const stats = o => (o?.stats || []).map(s => ({ name: s.name || s.id || '(direto)', count: s.count || 0 }));
+
+  function chart(vals, labels) {
+    const W = 800, H = 220, P = { l: 34, r: 10, t: 14, b: 26 };
+    const max = Math.max(4, ...vals), n = vals.length;
+    const x = i => P.l + (n === 1 ? (W - P.l - P.r) / 2 : i * (W - P.l - P.r) / (n - 1));
+    const y = v => H - P.b - v / max * (H - P.t - P.b);
+    const ticks = [0, Math.round(max / 2), max];
+    let g = ticks.map(t => `<line x1="${P.l}" x2="${W - P.r}" y1="${y(t)}" y2="${y(t)}" stroke="rgba(255,255,255,.08)"/><text x="${P.l - 8}" y="${y(t) + 4}" fill="#8fa39c" font-size="11" text-anchor="end">${t}</text>`).join('');
+    const pts = vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    g += `<polygon points="${P.l},${y(0)} ${pts} ${x(n - 1)},${y(0)}" fill="rgba(73,240,203,.12)"/><polyline points="${pts}" fill="none" stroke="#49f0cb" stroke-width="2" stroke-linejoin="round"/>`;
+    const step = Math.ceil(n / 7);
+    labels.forEach((l, i) => { if (i % step === 0 || i === n - 1) g += `<text x="${x(i)}" y="${H - 6}" fill="#8fa39c" font-size="11" text-anchor="middle">${l.slice(8, 10)}/${l.slice(5, 7)}</text>`; });
+    const li = n - 1; g += `<circle cx="${x(li)}" cy="${y(vals[li])}" r="4" fill="#49f0cb"/>`;
+    $('#chart').innerHTML = g;
+  }
+
+  function clarityMetric(dayObj, name) { return (dayObj?.overall || []).find(m => m.metricName === name)?.information?.[0] || null; }
+
+  // ---------- render ----------
+  function render() {
+    const up = D.updatedAt ? new Date(D.updatedAt) : null;
+    $('#updated').textContent = up ? 'Atualizado em ' + up.toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '';
+    const w = $('#warn'); if (D.errors?.length) { w.hidden = false; w.innerHTML = '<b>Avisos da última coleta</b><ul>' + D.errors.map(e => `<li>${esc(e)}</li>`).join('') + '</ul>'; } else w.hidden = true;
+
+    const list = days(), set = new Set(list), prev = prevSet(list);
+    const isPage = h => !h.event, isCase = h => h.event && /^case-/.test(h.path), isContact = h => h.event && /^clique-/.test(h.path);
+    const tot = (f, s) => hits().filter(f).reduce((a, h) => a + sumDaily(h, s), 0);
+
+    const v = tot(isPage, set), c = tot(isCase, set), k = tot(isContact, set);
+    $('#kVisits').textContent = nf(v); $('#kVisitsD').textContent = delta(v, tot(isPage, prev));
+    $('#kCases').textContent = nf(c); $('#kCasesD').textContent = delta(c, tot(isCase, prev));
+    $('#kContacts').textContent = nf(k); $('#kContactsD').textContent = delta(k, tot(isContact, prev));
+    const yes = tot(h => h.path === 'consentimento-aceito', set), no = tot(h => h.path === 'consentimento-recusado', set);
+    $('#kConsent').textContent = yes + no ? Math.round(yes / (yes + no) * 100) + '%' : '–';
+    $('#kConsentD').textContent = yes + no ? `${nf(yes)} aceitaram · ${nf(no)} recusaram` : '';
+
+    chart(series(isPage, set, list), list);
+    bars($('#lCases'), hits().filter(isCase).map(h => ({ name: CASE_NAMES[h.path.slice(5)] || h.title || h.path, count: sumDaily(h, set) })), 'Nenhum case aberto no período.');
+    bars($('#lContacts'), hits().filter(isContact).map(h => ({ name: CONTACT_NAMES[h.path.slice(7)] || h.title || h.path, count: sumDaily(h, set) })), 'Nenhum clique no período.');
+
+    bars($('#lRefs'), stats(D.gc?.refs)); bars($('#lSizes'), stats(D.gc?.sizes)); bars($('#lLoc'), stats(D.gc?.locations));
+    bars($('#lBrowsers'), stats(D.gc?.browsers)); bars($('#lSystems'), stats(D.gc?.systems)); bars($('#lCamp'), stats(D.gc?.campaigns), 'Use links com ?utm_campaign= para separar campanhas.');
+
+    // Clarity (um registro por dia de coleta)
+    const cdays = Object.keys(D.clarity || {}).filter(d => set.has(d) || !range);
+    let sess = 0, act = 0, actN = 0, scr = 0, scrN = 0, rage = 0, dead = 0; const dev = {};
+    cdays.forEach(d => {
+      const o = D.clarity[d];
+      const t = clarityMetric(o, 'Traffic'); if (t) sess += +t.totalSessionCount || 0;
+      const e = clarityMetric(o, 'EngagementTime'); if (e && e.activeTime != null) { act += +e.activeTime; actN++; }
+      const s = clarityMetric(o, 'ScrollDepth'); if (s && s.averageScrollDepth != null) { scr += +s.averageScrollDepth; scrN++; }
+      const r = clarityMetric(o, 'RageClickCount'); if (r) rage += +(r.subTotal ?? r.sessionsCount ?? 0) || 0;
+      const dd = clarityMetric(o, 'DeadClickCount'); if (dd) dead += +(dd.subTotal ?? dd.sessionsCount ?? 0) || 0;
+      ((o.device || []).find(m => m.metricName === 'Traffic')?.information || []).forEach(i => { dev[i.Device || i.device || '?'] = (dev[i.Device || i.device || '?'] || 0) + (+i.totalSessionCount || 0); });
+    });
+    $('#cSessions').textContent = cdays.length ? nf(sess) : '–';
+    $('#cTime').textContent = actN ? Math.round(act / actN) + ' s' : '–';
+    $('#cScroll').textContent = scrN ? Math.round(scr / scrN) + '%' : '–';
+    $('#cRage').textContent = cdays.length ? nf(rage) : '–';
+    $('#cRageD').textContent = cdays.length ? `${nf(dead)} cliques sem resposta` : '';
+    bars($('#lCDevice'), Object.entries(dev).map(([name, count]) => ({ name, count })), 'Sem dados do Clarity no período.');
+  }
+})();
+</script>
+</body>
+</html>
