@@ -67,7 +67,6 @@ if (GC_TOKEN) {
   const range = { start: START, end: today };
   const g = { fetchedAt: new Date().toISOString(), range };
   const steps = [
-    ['total', () => gc('stats/total', range)],
     ['hits', async () => {
       const all = []; let exclude = [];
       for (let page = 0; page < 10; page++) {
