@@ -13,7 +13,7 @@
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preload" href="assets/profile/hero.jpg" as="image">
 <link rel="preload" href="assets/fonts/Demo-Light.otf" as="font" type="font/otf" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=202612051505">
+<link rel="stylesheet" href="css/style.css?v=202612051509">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -353,9 +353,17 @@
   <p class="lb-count" id="lbCount" aria-live="polite"></p>
 </div>
 
+<div class="consent glass" id="consent" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
+  <p>Uso cookies para entender como o portfólio é navegado e melhorar a experiência. <a href="https://privacy.microsoft.com/pt-br/privacystatement" target="_blank" rel="noopener">Saiba mais</a></p>
+  <div class="consent-actions">
+    <button class="btn glass btn-sm" id="consentNo" type="button">Recusar</button>
+    <button class="btn btn-primary btn-sm" id="consentYes" type="button">Aceitar</button>
+  </div>
+</div>
+
 <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 <!--/SITE-->
 <script data-goatcounter="https://jonatasvalcacio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="js/app.js?v=202612051505"></script>
+<script src="js/app.js?v=202612051509"></script>
 </body>
 </html>

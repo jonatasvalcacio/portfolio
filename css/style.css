@@ -576,6 +576,16 @@ h2{font-size:clamp(40px,6.4vw,96px)}
 @media (max-width:760px){.lab-head{grid-template-columns:1fr}}
 @media (max-width:520px){.lab-grid{grid-template-columns:1fr}}
 
+/* ---------- cookie consent ---------- */
+.consent{position:fixed;z-index:95;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(420px,calc(100% - 32px));
+  padding:16px 18px;border-radius:var(--r-md);background:rgba(8,16,14,.82);display:grid;gap:12px;
+  transform:translateY(calc(100% + 40px));opacity:0;transition:transform .7s var(--spring),opacity .4s}
+.consent.is-on{transform:none;opacity:1}
+.consent p{margin:0;font-size:14px;line-height:1.45;color:rgba(238,241,235,.85)}
+.consent a{color:var(--aqua);text-decoration:underline;text-underline-offset:2px}
+.consent-actions{display:flex;justify-content:flex-end;gap:8px}
+.consent .btn-sm{padding:9px 16px;font-size:13.5px}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}

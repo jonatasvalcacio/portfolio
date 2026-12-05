@@ -687,6 +687,27 @@
     if (kind) track('clique-' + kind, 'Clique: ' + kind);
   });
 
+  /* ---------- Microsoft Clarity: só carrega depois do consentimento (LGPD) ---------- */
+  {
+    const KEY = 'valk-consent', box = $('#consent');
+    const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+    const set = v => { try { localStorage.setItem(KEY, v); } catch (e) {} };
+    const loadClarity = () => {
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, 'clarity', 'script', 'zod91erjqn');
+      window.clarity('consent');
+    };
+    const hide = () => { box.classList.remove('is-on'); setTimeout(() => { box.hidden = true; }, 500); };
+    const choice = get();
+    if (choice === 'yes') loadClarity();
+    else if (choice !== 'no') { box.hidden = false; setTimeout(() => box.classList.add('is-on'), 1800); }
+    $('#consentYes').addEventListener('click', () => { set('yes'); loadClarity(); track('consentimento-aceito', 'Cookies aceitos'); hide(); });
+    $('#consentNo').addEventListener('click', () => { set('no'); track('consentimento-recusado', 'Cookies recusados'); hide(); });
+  }
+
   /* ---------- Copy e-mail ---------- */
   const toast = $('#toast'); let tt = 0;
   const say = m => { toast.textContent = m; toast.classList.add('is-on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('is-on'), 2200); };
