@@ -452,6 +452,7 @@
     root.style.setProperty('--accent', p.accent);
   };
   function openSheet(i) {
+    track('case-' + projects[i].id, 'Case aberto: ' + projects[i].title);
     lastFocus = document.activeElement;
     fill(i);
     sheet.hidden = false; sheetOpen = true;
@@ -674,11 +675,24 @@
     if (location.hash === '#pacotes') setPlans(true);
   }
 
+  /* ---------- Estatísticas (GoatCounter): cliques em contatos e cases ---------- */
+  function track(path, title) {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true }); } catch (e) {}
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]'); if (!a) return;
+    const h = a.getAttribute('href');
+    const kind = /wa\.me/.test(h) ? 'whatsapp' : /behance/.test(h) ? 'behance' : /instagram/.test(h) ? 'instagram'
+      : /^mailto:/.test(h) ? 'email' : /^tel:/.test(h) ? 'telefone' : null;
+    if (kind) track('clique-' + kind, 'Clique: ' + kind);
+  });
+
   /* ---------- Copy e-mail ---------- */
   const toast = $('#toast'); let tt = 0;
   const say = m => { toast.textContent = m; toast.classList.add('is-on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('is-on'), 2200); };
   $('#copyEmail').addEventListener('click', () => {
     const email = 'valcaciodesign@gmail.com';
+    track('clique-copiar-email', 'Clique: copiar e-mail');
     const ok = () => say('E-mail copiado ✓');
     if (navigator.clipboard) navigator.clipboard.writeText(email).then(ok, () => say(email));
     else say(email);
