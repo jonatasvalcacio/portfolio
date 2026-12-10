@@ -182,8 +182,10 @@ header.top h1{font-size:clamp(30px,4vw,44px)}
     return out;
   }
   const hits = () => D.gc?.hits || [];
-  function sumDaily(h, set) { return (h.stats || []).reduce((a, s) => a + (set.has(s.day) ? (s.daily || 0) : 0), 0); }
-  function series(filter, set, list) { const m = Object.fromEntries(list.map(d => [d, 0])); hits().filter(filter).forEach(h => (h.stats || []).forEach(s => { if (s.day in m) m[s.day] += s.daily || 0; })); return list.map(d => m[d]); }
+  // o GoatCounter pode entregar só a contagem por hora; nesse caso soma as horas do dia
+  const dayCount = s => s.daily || (s.hourly || []).reduce((a, b) => a + (+b || 0), 0);
+  function sumDaily(h, set) { return (h.stats || []).reduce((a, s) => a + (set.has(s.day) ? dayCount(s) : 0), 0); }
+  function series(filter, set, list) { const m = Object.fromEntries(list.map(d => [d, 0])); hits().filter(filter).forEach(h => (h.stats || []).forEach(s => { if (s.day in m) m[s.day] += dayCount(s); })); return list.map(d => m[d]); }
   function prevSet(list) { const n = list.length, first = new Date(list[0]); const out = []; for (let i = n; i > 0; i--) out.push(dayKey(new Date(+first - i * 864e5))); return new Set(out); }
   function delta(cur, prev) { if (!range || !prev) return ''; const p = Math.round((cur - prev) / prev * 100); return (p >= 0 ? '▲ ' : '▼ ') + Math.abs(p) + '% vs. período anterior'; }
   function bars(el, rows, empty = 'Sem dados ainda.') {

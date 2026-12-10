@@ -70,7 +70,7 @@ if (GC_TOKEN) {
     ['hits', async () => {
       const all = []; let exclude = [];
       for (let page = 0; page < 10; page++) {
-        const r = await gc('stats/hits', { ...range, limit: 100, ...(exclude.length ? { exclude_paths: exclude.join(',') } : {}) });
+        const r = await gc('stats/hits', { ...range, limit: 100, daily: 'true', ...(exclude.length ? { exclude_paths: exclude.join(',') } : {}) });
         all.push(...(r.hits || [])); exclude = all.map(h => h.path_id).filter(Boolean);
         if (!r.more) break;
       }
