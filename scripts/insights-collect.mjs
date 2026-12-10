@@ -68,10 +68,16 @@ if (GC_TOKEN) {
   const g = { fetchedAt: new Date().toISOString(), range };
   const steps = [
     ['hits', async () => {
-      const all = []; let exclude = [];
-      for (let page = 0; page < 10; page++) {
-        const r = await gc('stats/hits', { ...range, limit: 100, daily: 'true', ...(exclude.length ? { exclude_paths: exclude.join(',') } : {}) });
-        all.push(...(r.hits || [])); exclude = all.map(h => h.path_id).filter(Boolean);
+      // pagina com cuidado: se uma página extra falhar, mantém o que já veio
+      const all = [];
+      for (let page = 0; page < 5; page++) {
+        const ids = all.map(h => h.path_id ?? h.id).filter(v => v != null);
+        if (page > 0 && !ids.length) break;
+        let r;
+        const q = { ...range, limit: 100, ...(ids.length ? { exclude_paths: ids.join(',') } : {}) };
+        try { r = await gc('stats/hits', { ...q, daily: 'true' }).catch(() => gc('stats/hits', q)); }
+        catch (e) { if (page === 0) throw e; errors.push('Paginação de hits interrompida: ' + (e.message || e)); break; }
+        all.push(...(r.hits || []));
         if (!r.more) break;
       }
       return all;
@@ -84,7 +90,11 @@ if (GC_TOKEN) {
     ['campaigns', () => gc('stats/campaigns', { ...range, limit: 30 })],
   ];
   for (const [name, fn] of steps) {
-    try { g[name] = await fn(); } catch (e) { errors.push(String(e.message || e)); }
+    try { g[name] = await fn(); }
+    catch (e) {
+      errors.push(String(e.message || e));
+      if (state.gc && state.gc[name]) { g[name] = state.gc[name]; g.stale = [...(g.stale || []), name]; } // mantém o último dado bom
+    }
   }
   state.gc = g;
 } else errors.push('GOATCOUNTER_TOKEN não definido.');
@@ -93,7 +103,10 @@ if (CL_TOKEN) {
   const day = {};
   try { day.overall = await clarity({ numOfDays: 1 }); } catch (e) { errors.push(String(e.message || e)); }
   try { day.device = await clarity({ numOfDays: 1, dimension1: 'Device' }); } catch (e) { errors.push(String(e.message || e)); }
-  if (day.overall || day.device) state.clarity[today] = { fetchedAt: new Date().toISOString(), ...day };
+  if (day.overall || day.device) {
+    const prev = state.clarity[today] || {};
+    state.clarity[today] = { fetchedAt: new Date().toISOString(), overall: day.overall || prev.overall, device: day.device || prev.device };
+  }
 } else errors.push('CLARITY_TOKEN não definido.');
 
 state.updatedAt = new Date().toISOString();
