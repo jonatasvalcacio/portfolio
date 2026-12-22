@@ -718,6 +718,25 @@
     }
   }
 
+  /* ---------- Lab: alterna os sites da vitrine ---------- */
+  {
+    const sec = $('#lab');
+    if (sec && sec.classList.contains('lab2')) {
+      const urls = { sabor: 'sabor-amazonico.lovable.app', play: 'rodrigues-play · área logada' };
+      const setH = () => $$('.dev-screen', sec).forEach(s => s.style.setProperty('--vh', s.clientHeight + 'px'));
+      const show = id => {
+        sec.dataset.site = id;
+        $$('.lab2-tabs button', sec).forEach(b => b.setAttribute('aria-selected', b.dataset.site === id));
+        $$('.lab2-proj', sec).forEach(p => p.classList.toggle('is-on', p.dataset.site === id));
+        $$('.scr', sec).forEach(s => s.classList.toggle('is-on', s.classList.contains('scr-' + id)));
+        $('#labUrl').textContent = urls[id];
+        track('lab-' + id, 'Lab: ' + id);
+      };
+      $$('.lab2-tabs button', sec).forEach(b => b.addEventListener('click', () => show(b.dataset.site)));
+      setH(); addEventListener('resize', setH); $$('.scroll-shot', sec).forEach(i => i.addEventListener('load', setH));
+    }
+  }
+
   /* ---------- Copy e-mail ---------- */
   const toast = $('#toast'); let tt = 0;
   const say = m => { toast.textContent = m; toast.classList.add('is-on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('is-on'), 2200); };

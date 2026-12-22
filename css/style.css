@@ -644,6 +644,70 @@ h2{font-size:clamp(40px,6.4vw,96px)}
 .edu .card-label{text-align:center}
 @media (max-width:640px){.tools3d{gap:26px 30px}.tools3d li{width:28%}}
 
+/* ---------- Lab: vitrine imersiva com aparelhos 3D sobre faixa de cor ---------- */
+.lab2{--b1:#d9aaf0;--b2:#b77fe0;--ink2:#2b1238;position:relative;overflow:hidden;isolation:isolate;padding-block:clamp(90px,11vw,150px);color:var(--ink2);transition:color .8s var(--ease)}
+.lab2[data-site="play"]{--b1:#0d3fb0;--b2:#06194f;--ink2:#eef1eb}
+.lab2-bg{position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 90% at 80% 40%,var(--b1),var(--b2));transition:background .9s var(--ease)}
+.lab2-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(40% 50% at 15% 20%,rgba(255,255,255,.35),transparent 70%);mix-blend-mode:soft-light}
+.lab2-inner{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);grid-template-areas:"head stage" "info stage" "caps caps";gap:28px clamp(30px,5vw,70px);align-items:center}
+.lab2-head{grid-area:head;align-self:end}
+.lab2 .eyebrow{color:currentColor;opacity:.7}
+.lab2 h2{font-size:clamp(38px,4.6vw,68px);color:currentColor}
+.lab2 h2 em{background:none;-webkit-text-fill-color:currentColor;color:currentColor;opacity:.75;animation:none}
+.lab2-lede{margin:18px 0 26px;max-width:40ch;font-size:clamp(16px,1.3vw,18px);opacity:.82}
+.lab2-tabs{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.28);border:1px solid rgba(255,255,255,.4);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.lab2[data-site="play"] .lab2-tabs{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+.lab2-tabs button{padding:10px 18px;border-radius:999px;font-size:14px;font-weight:500;color:currentColor;opacity:.75;transition:background .4s,opacity .3s,color .4s}
+.lab2-tabs button[aria-selected="true"]{background:var(--ink2);color:var(--b2);opacity:1}
+.lab2-info{grid-area:info;align-self:start;position:relative;min-height:170px}
+.lab2-proj{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.lab2-proj.is-on{position:relative;opacity:1;transform:none;pointer-events:auto}
+.lab2-proj h3{font-size:clamp(26px,2.4vw,34px);font-weight:400;margin-bottom:8px}
+.lab2-proj p{margin:0 0 20px;max-width:42ch;opacity:.85}
+.lab2-note{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.lab2-caps{grid-area:caps;list-style:none;margin:30px 0 0;padding:26px 0 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);display:flex;flex-wrap:wrap;justify-content:center;gap:10px 36px;font-size:15px;opacity:.8}
+.lab2-caps li::before{content:"✦ ";opacity:.6}
+/* aparelhos */
+.lab2-stage{grid-area:stage;position:relative;perspective:1600px;min-height:clamp(320px,38vw,560px)}
+.dev{position:absolute;margin:0;transform-style:preserve-3d;transition:transform 1.2s var(--ease)}
+.dev-screen{position:relative;overflow:hidden;background:#fff}
+.scr{position:absolute;inset:0;opacity:0;transition:opacity .7s var(--ease)}
+.scr.is-on{opacity:1}
+.laptop{left:0;top:6%;width:88%;border-radius:14px;background:#0b0f0e;padding:0 0 0;box-shadow:0 60px 90px -30px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.12);
+  transform:rotateY(-14deg) rotateX(6deg) rotateZ(-1deg);animation:devFloat 9s ease-in-out infinite}
+.dev-bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:#141a19;border-radius:14px 14px 0 0}
+.dev-bar i{width:9px;height:9px;border-radius:50%;background:#3a4542}
+.dev-bar i:first-child{background:#ff5f57}.dev-bar i:nth-child(2){background:#febc2e}.dev-bar i:nth-child(3){background:#28c840}
+.dev-url{margin:0 auto;padding:3px 14px;border-radius:999px;background:rgba(255,255,255,.07);font-size:11px;color:#9fb0aa;font-family:var(--mono)}
+.laptop .dev-screen{aspect-ratio:16/10;border-radius:0 0 14px 14px}
+.phone{right:0;bottom:-2%;width:clamp(120px,24%,210px);padding:9px;border-radius:34px;background:#0b0f0e;box-shadow:0 50px 80px -24px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.16);
+  transform:translateZ(80px) rotateY(-18deg) rotateX(4deg) rotateZ(2deg);animation:devFloat 9s ease-in-out infinite;animation-delay:-4.5s}
+.phone .dev-screen{aspect-ratio:9/19.5;border-radius:26px}
+.phone::before{content:"";position:absolute;z-index:2;top:16px;left:50%;width:34%;height:16px;margin-left:-17%;border-radius:10px;background:#0b0f0e}
+@keyframes devFloat{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.scroll-shot{display:block;width:100%;height:auto;animation:shotScroll 34s ease-in-out infinite alternate;will-change:transform}
+.phone .scroll-shot{animation-duration:40s}
+@keyframes shotScroll{0%,6%{transform:translateY(0)}100%{transform:translateY(calc(-100% + var(--vh,300px)))}}
+.fade-shots{position:absolute;inset:0}
+.fade-shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;animation:shotFade 12s infinite}
+.fade-shots img:nth-child(2){animation-delay:4s}.fade-shots img:nth-child(3){animation-delay:8s}
+@keyframes shotFade{0%{opacity:0}5%,33%{opacity:1}38%,100%{opacity:0}}
+.lab2-stage:hover .laptop{transform:rotateY(-6deg) rotateX(3deg)}
+@media (max-width:900px){
+  .lab2-inner{grid-template-columns:1fr;grid-template-areas:"head" "stage" "info" "caps";text-align:center}
+  .lab2-lede,.lab2-proj p{margin-inline:auto}
+  .lab2-stage{min-height:clamp(260px,70vw,460px)}
+  .laptop{width:86%}
+}
+
+/* ---------- serviços: ícones maiores e grupo mais compacto ---------- */
+.svc-min{max-width:860px;gap:44px 24px}
+.svc-ico{width:128px;height:128px;margin-bottom:4px}
+.svc-ico svg{width:76px;height:76px;stroke-width:1.1}
+.svc-item{gap:6px}
+.svc-item h3{font-size:clamp(22px,1.9vw,26px)}
+@media (max-width:760px){.svc-min{gap:34px 12px}.svc-ico{width:96px;height:96px}.svc-ico svg{width:58px;height:58px}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
