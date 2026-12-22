@@ -594,6 +594,20 @@ h2{font-size:clamp(40px,6.4vw,96px)}
 .ring-card.is-front:hover .rc-tag small{background:var(--paper);color:var(--ink)}
 .rc-img::after{background:linear-gradient(180deg,transparent 55%,rgba(3,8,7,.7))}
 
+/* ---------- serviços minimalistas: ícone + título + uma linha, sem cartões ---------- */
+.services .section-head{text-align:center}
+.svc-min{list-style:none;margin:0 auto;padding:0;max-width:1080px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,6vw,72px) clamp(24px,4vw,56px)}
+.svc-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.svc-ico{position:relative;display:grid;place-items:center;width:72px;height:72px;margin-bottom:8px;color:var(--aqua)}
+.svc-ico::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(73,240,203,.16),transparent 70%);transition:transform .6s var(--spring),opacity .4s}
+.svc-ico svg{position:relative;width:40px;height:40px;transition:transform .6s var(--spring)}
+.svc-item:hover .svc-ico svg{transform:translateY(-3px) scale(1.08)}
+.svc-item:hover .svc-ico::before{transform:scale(1.25)}
+.svc-item h3{font-size:clamp(22px,2vw,28px);font-weight:300;letter-spacing:-.025em;line-height:1.1}
+.svc-item p{margin:0;font-size:15px;color:var(--muted);max-width:24ch}
+.svc-cta-c{justify-content:center;margin-top:clamp(48px,6vw,72px)}
+@media (max-width:760px){.svc-min{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 20px}.svc-ico{width:54px;height:54px}.svc-ico svg{width:30px;height:30px}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
