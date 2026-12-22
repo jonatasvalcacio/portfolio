@@ -586,6 +586,14 @@ h2{font-size:clamp(40px,6.4vw,96px)}
 .consent-actions{display:flex;justify-content:flex-end;gap:8px}
 .consent .btn-sm{padding:9px 16px;font-size:13.5px}
 
+/* ---------- ring cards: limpos, só nome + "Ver case" no cartão da frente ---------- */
+.rc-tag{left:24px;right:24px;bottom:22px;align-items:center}
+.rc-tag small{font-family:var(--font);font-size:14px;letter-spacing:0;text-transform:none;color:var(--paper);padding:7px 14px;border-radius:999px;background:rgba(3,8,7,.45);border:1px solid rgba(255,255,255,.18);
+  opacity:0;transform:translateY(6px);transition:opacity .5s var(--ease),transform .5s var(--ease),background .3s;white-space:nowrap}
+.ring-card.is-front .rc-tag small{opacity:1;transform:none}
+.ring-card.is-front:hover .rc-tag small{background:var(--paper);color:var(--ink)}
+.rc-img::after{background:linear-gradient(180deg,transparent 55%,rgba(3,8,7,.7))}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
