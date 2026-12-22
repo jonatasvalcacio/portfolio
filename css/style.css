@@ -551,7 +551,7 @@ h2{font-size:clamp(40px,6.4vw,96px)}
 .hero-center{position:absolute;z-index:5;left:0;right:0;bottom:clamp(26px,5svh,56px);max-width:none;padding-inline:var(--gutter) var(--gutter-r);gap:0}
 .badge{padding:8px 18px 8px 16px;margin-bottom:16px;gap:12px}
 .badge .live{margin:0}
-.hero-tagline{margin:0 0 22px;font-size:clamp(20px,2.6vw,38px);letter-spacing:-.03em;line-height:1.1;color:var(--paper)}
+.hero-tagline{margin:0 auto 22px;max-width:24ch;font-size:clamp(20px,2.4vw,34px);letter-spacing:-.03em;line-height:1.12;color:var(--paper);text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.6)}
 @media (max-width:760px){
   .hero-word{top:16svh}
   .hero-word .big{font-size:25.5vw}
