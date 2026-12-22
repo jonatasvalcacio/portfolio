@@ -303,7 +303,20 @@
     hud.st.textContent = p.statement;
     [hud.title, hud.st, hud.num.parentElement].forEach(el => { el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); });
     root.style.setProperty('--accent', p.accent);
+    projBackdrop(f);
   };
+
+  // fundo imersivo da seção de cases: imagem e cor do projeto da frente
+  let pbLayers = null;
+  function projBackdrop(f) {
+    const sec = $('#projetos'); if (!sec) return;
+    if (!pbLayers) {
+      const wrap = document.createElement('div'); wrap.className = 'proj-bg'; wrap.setAttribute('aria-hidden', 'true');
+      pbLayers = projects.map(pr => { const l = document.createElement('i'); l.style.backgroundImage = `url("${thumb(pr.cover)}")`; l.style.setProperty('--ac', pr.accent); wrap.appendChild(l); return l; });
+      sec.prepend(wrap);
+    }
+    pbLayers.forEach((l, i) => l.classList.toggle('on', i === f));
+  }
 
   // spring loop
   let raf = 0, dragging = false;

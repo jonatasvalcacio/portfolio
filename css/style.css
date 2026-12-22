@@ -708,6 +708,18 @@ h2{font-size:clamp(40px,6.4vw,96px)}
 .svc-item h3{font-size:clamp(22px,1.9vw,26px)}
 @media (max-width:760px){.svc-min{gap:34px 12px}.svc-ico{width:96px;height:96px}.svc-ico svg{width:58px;height:58px}}
 
+/* ---------- cases: fundo imersivo que acompanha o projeto da frente ---------- */
+.projects{isolation:isolate}
+.proj-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:var(--ink)}
+.proj-bg i{position:absolute;inset:-8%;background-size:cover;background-position:center;opacity:0;transform:scale(1.15);
+  filter:blur(46px) saturate(1.4) brightness(.58);transition:opacity 1.2s var(--ease),transform 8s linear}
+.proj-bg i.on{opacity:1;transform:scale(1.05)}
+.proj-bg::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(70% 60% at 50% 45%,color-mix(in srgb,var(--accent) 30%,transparent),transparent 75%);transition:background 1s var(--ease)}
+.proj-bg::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--ink) 0%,rgba(3,8,7,.45) 18%,rgba(3,8,7,.35) 55%,rgba(3,8,7,.6) 82%,var(--ink) 100%)}
+@media (max-width:640px){.rc-tag small{font-size:0;padding:8px 11px}.rc-tag small::after{content:"↗";font-size:14px}}
+.projects .section-head,.ring-hud,.ring-dots,.drag-hint{position:relative}
+.projects .lede,.ring-info p{color:rgba(238,241,235,.85)}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
