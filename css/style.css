@@ -608,6 +608,20 @@ h2{font-size:clamp(40px,6.4vw,96px)}
 .svc-cta-c{justify-content:center;margin-top:clamp(48px,6vw,72px)}
 @media (max-width:760px){.svc-min{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 20px}.svc-ico{width:54px;height:54px}.svc-ico svg{width:30px;height:30px}}
 
+/* ---------- trajetória: centralizada, sem fundo de imagem, linha animada ---------- */
+.journey .section-head{text-align:center}
+.journey-bg{display:none}
+.tl-ghost{-webkit-text-stroke:1px rgba(73,240,203,.14);animation:ghostBreath 7s ease-in-out infinite}
+@keyframes ghostBreath{50%{opacity:.55;letter-spacing:-.05em}}
+.tl-node.in-range .tl-seg{background:linear-gradient(90deg,rgba(73,240,203,.55) 0%,#b9fff0 45%,rgba(73,240,203,.55) 70%) 0 0/300% 100%;animation:segFlow 3.2s linear infinite}
+@keyframes segFlow{from{background-position:100% 0}to{background-position:-200% 0}}
+.tl-node.is-sel .tl-dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--aqua);animation:dotPing 2.2s var(--ease) infinite}
+@keyframes dotPing{0%{transform:scale(.7);opacity:.9}100%{transform:scale(2.4);opacity:0}}
+.tl-needle{animation:needle 2.6s ease-in-out infinite}
+@keyframes needle{50%{opacity:.35;transform:translateY(-4px)}}
+.tl-node:not(.in-range) .tl-dot{animation:dotIdle 4s ease-in-out infinite}
+@keyframes dotIdle{50%{opacity:.5}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
