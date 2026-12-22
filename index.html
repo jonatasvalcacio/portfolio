@@ -13,7 +13,7 @@
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preload" href="assets/profile/hero.jpg" as="image">
 <link rel="preload" href="assets/fonts/Demo-Light.otf" as="font" type="font/otf" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=202612222351">
+<link rel="stylesheet" href="css/style.css?v=202612222358">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -54,11 +54,17 @@
     <div class="hero-stage hs-front"><img class="hs-cut" id="hsCut" src="assets/profile/hero-cut.webp" alt="Jonatas Valcácio de braços cruzados" width="2000" height="1116"></div>
 
     <div class="hero-center">
-      <a class="badge glass" href="#sobre">
-        <i class="live" title="Disponível para projetos"></i>
-        <span><b>Jonatas Valcácio</b><small>Designer sênior · Diretor de arte</small></span>
-      </a>
-      <p class="hero-tagline reveal">Marcas, campanhas e sites com direção de arte e um pé na tecnologia.</p>
+      <div class="hero-badges">
+        <a class="badge glass hb hb-left" href="#sobre">
+          <i class="live" title="Disponível para projetos"></i>
+          <span><b>Jonatas Valcácio</b><small>Designer sênior · Diretor de arte</small></span>
+        </a>
+        <div class="badge glass hb hb-right" aria-label="10 anos de experiência, avaliação 5 estrelas">
+          <b class="hb-num">10</b>
+          <span><b>anos de experiência</b><small class="stars" aria-hidden="true">★★★★★</small></span>
+        </div>
+      </div>
+      <p class="hero-tagline reveal">Marcas, campanhas e sites com direção de arte e tecnologia.</p>
       <div class="hero-actions reveal">
         <a class="btn btn-primary magnetic" href="#projetos">Ver projetos <span>↓</span></a>
         <a class="btn glass magnetic" href="#contato">Vamos conversar</a>
@@ -92,8 +98,8 @@
   <!-- PROJECTS: 3D RING -->
   <section class="projects" id="projetos">
     <div class="shell section-head reveal">
-      <p class="eyebrow">Trabalhos selecionados</p>
-      <h2>Oito projetos.<br><em>Uma mesma atenção ao sistema.</em></h2>
+      <p class="eyebrow">Cases em destaque</p>
+      <h2>Alguns dos meus<br><em>melhores cases.</em></h2>
     </div>
 
     <div class="ring-stage" id="ringStage" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Galeria de projetos. Use as setas para navegar e Enter para abrir.">
@@ -391,6 +397,6 @@
 <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 <!--/SITE-->
 <script data-goatcounter="https://jonatasvalcacio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="js/app.js?v=202612222351"></script>
+<script src="js/app.js?v=202612222358"></script>
 </body>
 </html>

@@ -720,6 +720,42 @@ h2{font-size:clamp(40px,6.4vw,96px)}
 .projects .section-head,.ring-hud,.ring-dots,.drag-hint{position:relative}
 .projects .lede,.ring-info p{color:rgba(238,241,235,.85)}
 
+/* ---------- abertura: selos laterais flutuando em 3D ---------- */
+.hero-badges{position:absolute;left:0;right:0;bottom:calc(100% + clamp(70px,11vh,130px));height:0;perspective:900px;pointer-events:none}
+.hb{position:absolute;bottom:0;margin:0;pointer-events:auto;transform-style:preserve-3d;
+  transform:translate3d(var(--px,0px),var(--py,0px),0) rotateY(var(--ry0)) rotateX(var(--rx,0deg));animation:hbFloat 7s ease-in-out infinite;transition:transform .8s var(--ease)}
+.hb-left{left:clamp(16px,24vw,420px);--ry0:14deg;z-index:2}
+.hb-right{right:clamp(16px,24vw,420px);z-index:2;--ry0:-14deg;animation-delay:-3.5s;padding:8px 20px 8px 10px}
+@keyframes hbFloat{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.hb-num{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--aqua);color:var(--ink);font-size:20px;font-weight:500;letter-spacing:-.04em}
+.hb .stars{color:#ffd166;letter-spacing:.14em;font-size:13px;text-shadow:0 0 10px rgba(255,209,102,.5)}
+.hb:hover{--rx:0deg}
+.hero-tagline{max-width:26ch}
+@media (max-width:900px){
+  .hero-badges{position:static;height:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:16px;perspective:none}
+  .hb{position:static;transform:none;animation:none}
+  .hb-right{padding:6px 16px 6px 6px}
+  .hb-num{width:38px;height:38px;font-size:17px}
+}
+
+.projects .section-head{text-align:center}
+.projects .section-head .lede{margin-inline:auto}
+
+/* ---------- Sobre: quebra diagonal do preto para o branco ---------- */
+.manifesto{--cut:clamp(70px,12vw,190px);background:var(--paper);color:var(--ink);margin-top:calc(var(--cut) * -0.35);
+  clip-path:polygon(0 0,100% var(--cut),100% calc(100% - var(--cut)),0 100%);z-index:1}
+.manifesto::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(60% 40% at 85% 20%,rgba(73,240,203,.22),transparent 70%),radial-gradient(50% 40% at 10% 85%,rgba(43,183,255,.14),transparent 70%)}
+.manifesto-sticky{padding-block:calc(var(--cut) + 40px) calc(var(--cut) + 20px)}
+.manifesto .scrub .w{opacity:.16}
+.manifesto .scrub .w.on{opacity:1}
+.manifesto .scrub .w.hl.on{color:#0a8f76}
+.manifesto .mini-portrait{background:#fff;border-color:rgba(3,8,7,.08);box-shadow:0 30px 60px -24px rgba(3,8,7,.35)}
+.manifesto .mini-portrait::before{display:none}
+.manifesto .mini-portrait b{color:var(--ink)}
+.manifesto .mini-portrait span{color:#5d6a66}
+.manifesto + .projects{margin-top:calc(var(--cut,120px) * -0.35)}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}

@@ -750,6 +750,15 @@
     }
   }
 
+  /* ---------- Selos da abertura: parallax 3D pelo mouse ---------- */
+  if (matchMedia('(hover:hover)').matches && !reduce) {
+    const hbs = $$('.hb'); const heroEl = $('#hero');
+    if (hbs.length && heroEl) heroEl.addEventListener('pointermove', e => {
+      const r = heroEl.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      hbs.forEach((b, i) => { const d = i ? -1 : 1; b.style.setProperty('--px', (x * 18 * d).toFixed(1) + 'px'); b.style.setProperty('--py', (y * 12).toFixed(1) + 'px'); b.style.setProperty('--rx', (-y * 12).toFixed(2) + 'deg'); });
+    });
+  }
+
   /* ---------- Copy e-mail ---------- */
   const toast = $('#toast'); let tt = 0;
   const say = m => { toast.textContent = m; toast.classList.add('is-on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('is-on'), 2200); };
