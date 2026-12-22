@@ -706,6 +706,18 @@
     $('#consentNo').addEventListener('click', () => { set('no'); track('consentimento-recusado', 'Cookies recusados'); hide(); });
   }
 
+  /* ---------- Ferramentas 3D: inclinação cinematográfica pelo mouse ---------- */
+  {
+    const st = $('#toolStage'), row = st && $('.tools3d', st);
+    if (row && matchMedia('(hover:hover)').matches && !reduce) {
+      st.addEventListener('pointermove', e => {
+        const r = st.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        row.style.setProperty('--sy', (x * 16).toFixed(2) + 'deg'); row.style.setProperty('--sx', (8 - y * 14).toFixed(2) + 'deg');
+      });
+      st.addEventListener('pointerleave', () => { row.style.setProperty('--sy', '0deg'); row.style.setProperty('--sx', '8deg'); });
+    }
+  }
+
   /* ---------- Copy e-mail ---------- */
   const toast = $('#toast'); let tt = 0;
   const say = m => { toast.textContent = m; toast.classList.add('is-on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('is-on'), 2200); };
