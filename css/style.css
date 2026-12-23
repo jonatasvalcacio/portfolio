@@ -804,6 +804,15 @@ h2{font-size:clamp(40px,6.4vw,96px)}
 .cine-end a{color:var(--muted);font-size:15px;transition:color .3s}
 .cine-end a:hover{color:var(--aqua)}
 
+/* abertura do case: imagem em cima, texto sempre sobre área escura */
+.cine-hero-img{inset:0 0 24% 0}
+.cine-hero::after{background:linear-gradient(180deg,rgba(3,8,7,.3) 0%,transparent 22%,transparent 42%,rgba(3,8,7,.92) 62%,#030807 70%)}
+.cine-hero-txt{padding-bottom:clamp(48px,9vh,100px)}
+.cine-meta{color:rgba(238,241,235,.7)}
+.cine-meta::before{content:"";display:inline-block;width:22px;height:2px;margin-right:12px;vertical-align:middle;background:var(--accent)}
+.cine-hero h2{font-size:clamp(52px,9vw,140px)}
+@media (max-width:640px){.cine-hero-img{inset:0 0 34% 0}.cine-hero::after{background:linear-gradient(180deg,rgba(3,8,7,.3) 0%,transparent 20%,transparent 40%,rgba(3,8,7,.9) 58%,#030807 66%)}}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
