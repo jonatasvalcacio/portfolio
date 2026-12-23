@@ -756,6 +756,16 @@ h2{font-size:clamp(40px,6.4vw,96px)}
 .manifesto .mini-portrait span{color:#5d6a66}
 .manifesto + .projects{margin-top:calc(var(--cut,120px) * -0.35)}
 
+/* ---------- menu sobre fundo claro ---------- */
+.dock,.dock-links a,.dock-pill{transition:background .5s var(--ease),color .4s,border-color .5s,box-shadow .5s}
+.on-light .dock{background:rgba(255,255,255,.72);border-color:rgba(3,8,7,.1);box-shadow:0 14px 40px -16px rgba(3,8,7,.35),inset 0 1px 0 #fff}
+.on-light .dock-links a{color:rgba(3,8,7,.62)}
+.on-light .dock-links a:hover,.on-light .dock-links a.is-active{color:var(--ink)}
+.on-light .dock-pill{background:rgba(3,8,7,.08);box-shadow:none}
+.on-light .dock-brand span{background:var(--ink);color:var(--paper)}
+.on-light .dock::before{opacity:.3}
+.projects .section-head .lede{max-width:52ch}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}

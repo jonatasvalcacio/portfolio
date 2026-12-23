@@ -102,6 +102,7 @@
     root.style.setProperty('--sp', h > 0 ? (scrollY / h).toFixed(4) : 0);
     const y = scrollY;
     if (!sheetOpen) dockWrap.classList.toggle('is-hidden', y > lastY && y > 400);
+    dockContrast();
     lastY = y;
     heroKick(); scrub();
   };
@@ -213,7 +214,7 @@
   const sio = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (!e.isIntersecting) return;
-      let id = e.target.id; if (id === 'arquivo' || id === 'lab' || id === 'trajetoria' || id === 'pacotes') id = 'perfil';
+      let id = e.target.id; if (id === 'lab') id = 'projetos'; else if (id === 'arquivo' || id === 'trajetoria' || id === 'pacotes') id = 'perfil';
       navLinks.forEach(a => a.classList.toggle('is-active', a.dataset.nav === id));
       movePill(navLinks.find(a => a.dataset.nav === id));
     });
@@ -758,6 +759,19 @@
       hbs.forEach((b, i) => { const d = i ? -1 : 1; b.style.setProperty('--px', (x * 18 * d).toFixed(1) + 'px'); b.style.setProperty('--py', (y * 12).toFixed(1) + 'px'); b.style.setProperty('--rx', (-y * 12).toFixed(2) + 'deg'); });
     });
   }
+
+  /* ---------- Menu: muda de cor sobre seções claras ---------- */
+  function dockContrast() {
+    const probe = 42;
+    const light = [$('#sobre'), $('#lab')].some(sec => {
+      if (!sec) return false;
+      if (sec.id === 'lab' && sec.dataset.site !== 'sabor') return false;
+      const r = sec.getBoundingClientRect(); return r.top + 60 <= probe && r.bottom - 60 >= probe;
+    });
+    dockWrap.classList.toggle('on-light', light);
+  }
+  $$('.lab2-tabs button').forEach(b => b.addEventListener('click', () => setTimeout(dockContrast, 50)));
+  dockContrast();
 
   /* ---------- Copy e-mail ---------- */
   const toast = $('#toast'); let tt = 0;
