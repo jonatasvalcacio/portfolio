@@ -769,6 +769,41 @@ h2{font-size:clamp(40px,6.4vw,96px)}
 .rc-tag{justify-content:flex-end}
 .ring-meta span#riCat{color:var(--accent);transition:color .6s}
 
+/* ---------- visualizador de case: cinematográfico ---------- */
+.sheet-panel.cine{width:100%;height:100svh;max-height:none;border-radius:0;border:0;padding:0;overflow-y:auto;overscroll-behavior:contain;
+  background:radial-gradient(80% 50% at 50% 100%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 70%),#030807;transform:scale(1.04);opacity:0;transition:transform .9s var(--ease),opacity .6s var(--ease)}
+.sheet.is-open .sheet-panel.cine{transform:none;opacity:1}
+.cine .sheet-close{position:fixed;top:calc(18px + env(safe-area-inset-top,0px));right:max(18px,env(safe-area-inset-right,0px));margin:0;float:none;z-index:10;background:rgba(3,8,7,.45)}
+.cine-hero{position:relative;height:100svh;overflow:hidden;display:flex;align-items:flex-end}
+.cine-hero-img{position:absolute;inset:-6% 0 0;background-size:cover;background-position:center;transform:scale(1.08);will-change:transform}
+.sheet.is-open .cine-hero-img{animation:cineZoom 2.4s var(--ease) both}
+@keyframes cineZoom{from{scale:1.12;filter:brightness(.4) blur(6px)}to{scale:1;filter:none}}
+.cine-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,8,7,.35) 0%,transparent 30%,rgba(3,8,7,.25) 55%,rgba(3,8,7,.92) 88%,#030807 100%)}
+.cine-hero-txt{position:relative;z-index:2;width:100%;max-width:1280px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-left,0px)) clamp(70px,12vh,130px)}
+.cine-meta{margin:0 0 14px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.cine-hero h2{font-size:clamp(56px,11vw,170px);line-height:.9;letter-spacing:-.05em}
+.cine-statement{margin:18px 0 0;font-size:clamp(19px,2vw,28px);color:rgba(238,241,235,.88);max-width:30ch}
+.sheet.is-open .cine-hero-txt > *{animation:cineUp 1.1s var(--ease) both}
+.sheet.is-open .cine-hero-txt h2{animation-delay:.15s}.sheet.is-open .cine-statement{animation-delay:.3s}
+@keyframes cineUp{from{opacity:0;transform:translateY(40px)}}
+.cine-cue{position:absolute;z-index:2;left:50%;bottom:26px;width:1px;height:44px;background:linear-gradient(var(--paper),transparent);animation:line 2s var(--ease) infinite}
+.cine-desc{max-width:46ch;margin:clamp(70px,10vw,130px) auto;padding:0 24px;text-align:center;font-size:clamp(20px,2.2vw,30px);line-height:1.35;color:rgba(238,241,235,.82)}
+.cine-gallery{display:flex;flex-direction:column;gap:clamp(10px,1.4vw,18px);padding:0 clamp(12px,3vw,40px)}
+.cine .vrow{display:flex;gap:clamp(10px,1.4vw,18px);margin-inline:auto;width:100%}
+.cine .vfig{border-radius:clamp(10px,1.4vw,18px);opacity:0;transform:translateY(60px) scale(.96);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
+.cine .vfig.in{opacity:1;transform:none}
+.sheet.is-open .cine .vfig{opacity:0}
+.sheet.is-open .cine .vfig.in{opacity:1}
+.cine-next{position:relative;display:grid;place-items:center;align-content:center;gap:10px;width:100%;height:clamp(320px,60vh,620px);margin-top:clamp(80px,10vw,140px);overflow:hidden;color:var(--paper);cursor:pointer}
+.cine-next-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.4);transform:scale(1.06);transition:transform 1.4s var(--ease),filter .8s}
+.cine-next:hover .cine-next-bg{transform:scale(1);filter:brightness(.55)}
+.cine-next small,.cine-next b{position:relative}
+.cine-next small{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.cine-next b{font-size:clamp(44px,8vw,120px);font-weight:300;letter-spacing:-.05em;line-height:.95}
+.cine-end{margin:0;padding:34px 24px calc(40px + env(safe-area-inset-bottom,0px));text-align:center}
+.cine-end a{color:var(--muted);font-size:15px;transition:color .3s}
+.cine-end a:hover{color:var(--aqua)}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}

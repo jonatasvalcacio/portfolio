@@ -13,7 +13,7 @@
 <link rel="icon" href="assets/favicon.svg">
 <link rel="preload" href="assets/profile/hero.jpg" as="image">
 <link rel="preload" href="assets/fonts/Demo-Light.otf" as="font" type="font/otf" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=202612231543">
+<link rel="stylesheet" href="css/style.css?v=202612231547">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -352,30 +352,28 @@
   </section>
 </main>
 
-<!-- PROJECT SHEET -->
+<!-- PROJECT SHEET: visualizador cinematográfico -->
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" hidden>
   <div class="sheet-backdrop" data-close></div>
-  <article class="sheet-panel">
+  <article class="sheet-panel cine">
     <button class="round glass sheet-close" data-close aria-label="Fechar projeto">✕</button>
-    <div class="viewer">
-      <aside class="v-info">
-        <p class="sheet-meta"><span id="shNum"></span><span id="shCat"></span></p>
+    <header class="cine-hero">
+      <div class="cine-hero-img" id="shHero" aria-hidden="true"></div>
+      <div class="cine-hero-txt">
+        <p class="cine-meta" id="shCat"></p>
         <h2 id="shTitle"></h2>
-        <p class="sheet-statement" id="shStatement"></p>
-        <p class="v-desc" id="shDesc"></p>
-        <dl class="v-facts">
-          <div><dt>Escopo</dt><dd class="v-tags" id="shRole"></dd></div>
-          <div id="shYearRow"><dt>Ano</dt><dd id="shYear"></dd></div>
-          <div><dt>Galeria</dt><dd id="shCount"></dd></div>
-        </dl>
-        <a class="btn btn-primary" href="#contato" id="sheetCta">Quero algo assim <span>↗</span></a>
-        <nav class="v-nav" aria-label="Outros projetos">
-          <button class="btn glass" id="shPrev">← Anterior</button>
-          <button class="btn glass" id="shNext">Próximo →</button>
-        </nav>
-      </aside>
-      <div class="v-rows" id="shRows"></div>
-    </div>
+        <p class="cine-statement" id="shStatement"></p>
+      </div>
+      <span class="cine-cue" aria-hidden="true"></span>
+    </header>
+    <p class="cine-desc" id="shDesc"></p>
+    <div class="cine-gallery" id="shRows"></div>
+    <button class="cine-next" id="shNextCase" type="button">
+      <span class="cine-next-bg" id="shNextBg" aria-hidden="true"></span>
+      <small>Próximo case</small>
+      <b id="shNextTitle"></b>
+    </button>
+    <p class="cine-end"><a href="#contato" id="sheetCta">Quero algo assim ↗</a></p>
   </article>
 </div>
 
@@ -398,6 +396,6 @@
 <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 <!--/SITE-->
 <script data-goatcounter="https://jonatasvalcacio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="js/app.js?v=202612231543"></script>
+<script src="js/app.js?v=202612231547"></script>
 </body>
 </html>

@@ -419,12 +419,13 @@
   let sheetOpen = false, current = 0, lastFocus = null;
   const DIM = {"projects/bravolt/01.jpg":1.776,"projects/bravolt/02.jpg":1.672,"projects/bravolt/03.jpg":1.776,"projects/bravolt/09.jpg":1.776,"projects/bravolt/11.jpg":1.333,"projects/bravolt/20.jpg":1.339,"projects/bravolt/23.jpg":1.136,"projects/bravolt/29.jpg":1.332,"projects/bravolt/35.jpg":1.646,"projects/caloi/angulo-conceitual.webp":1.729,"projects/caloi/detalhe-mural.webp":3.413,"projects/caloi/mural-aplicado.webp":1.73,"projects/convencao/04.jpg":1.776,"projects/convencao/05.jpg":1.471,"projects/convencao/06.jpg":1.487,"projects/convencao/07.jpg":1.468,"projects/convencao/09.jpg":1.471,"projects/feijao/corredor.webp":0.8,"projects/feijao/equipe.webp":1.6,"projects/feijao/fachada.webp":1.6,"projects/feijao/logo-amarelo-vermelho.webp":1.432,"projects/feijao/logo-colorida.webp":1.288,"projects/feijao/logo-vermelho-amarelo.webp":1.432,"projects/feijao/logo-vermelho-branco.webp":1.432,"projects/feijao/manga-longa.webp":0.832,"projects/parintins/01.jpg":1.79,"projects/parintins/02.jpg":0.753,"projects/parintins/03.jpg":0.783,"projects/parintins/05.jpg":1.333,"projects/parintins/06.jpg":1.333,"projects/parintins/09.jpg":1.79,"projects/parintins/10.jpg":1.483,"projects/parintins/11.jpg":1.483,"projects/parintins/12.jpg":1.468,"projects/verus/01.jpg":1.778,"projects/verus/07.jpg":1.778,"projects/verus/09.jpg":1.778,"projects/verus/19.jpg":1.778,"projects/verus/23.jpg":1.778,"projects/verus/24.jpg":1.778,"projects/verus/27.jpg":1.778,"projects/verus/33.jpg":1.778,"projects/cirio/01.jpg":1.778,"projects/cirio/03.jpg":1.778,"projects/cirio/04.jpg":1.778,"projects/cirio/05.jpg":1.778,"projects/cirio/06.jpg":1.778,"projects/cirio/07.jpg":1.778,"projects/cirio/08.jpg":1.778,"projects/cirio/09.jpg":1.778,"projects/cirio/10.jpg":1.778,"projects/cirio/11.jpg":1.778,"projects/cirio/12.jpg":1.778,"projects/cirio/13.jpg":1.778,"projects/cirio/14.jpg":1.778,"projects/cirio/15.jpg":1.778,"projects/cirio/16.jpg":1.778,"projects/auraz/01.jpg":1.6,"projects/auraz/02.jpg":1.792,"projects/auraz/03.jpg":1.778,"projects/auraz/04.jpg":1.778,"projects/auraz/05.jpg":1.778,"projects/auraz/06.jpg":1.778,"projects/auraz/07.jpg":1.778,"projects/auraz/08.jpg":1.778,"projects/auraz/09.jpg":1.778,"projects/auraz/10.jpg":1.778,"projects/auraz/11.jpg":1.778,"projects/auraz/12.jpg":1.778,"projects/auraz/m1.jpg":1.778,"projects/auraz/m2.jpg":1.778,"projects/auraz/m3.jpg":1.778};
   const arOf = src => DIM[src.slice(BASE.length)] || 1.6;
-  const buildRows = imgs => {
+  const buildRows = (imgs, skip) => {
     const small = innerWidth < 760;
     const rows = []; let row = [], sum = 0;
     // target = soma de proporções por linha: menor = imagens maiores
-    const target = () => small ? 1.5 : rows.length === 0 ? 1.5 : rows.length % 3 === 0 ? 1.7 : 3.1;
+    const target = () => small ? 1.5 : rows.length % 2 === 0 ? 1.5 : 2.6; // ritmo: uma grande, depois um par
     imgs.forEach((src, k) => {
+      if (src === skip) return; // a capa já aparece na abertura
       const ar = arOf(src); row.push({ src, k, ar }); sum += ar;
       if (sum >= target()) { rows.push({ row, sum, t: target() }); row = []; sum = 0; }
     });
@@ -435,11 +436,13 @@
   const renderRows = () => {
     const p = projects[current];
     rowsMode = innerWidth < 760;
-    rowsEl.innerHTML = buildRows(p.images).map(R =>
+    rowsEl.innerHTML = buildRows(p.images, p.cover).map(R =>
       `<div class="vrow"${R.last && R.sum < R.t ? ` style="max-width:${Math.max(45, Math.min(100, R.sum / R.t * 100)).toFixed(1)}%"` : ''}>` +
-      R.row.map(it => `<button class="vfig" type="button" data-k="${it.k}" style="flex:${it.ar} 1 0;aspect-ratio:${it.ar};transition-delay:${(0.1 + Math.min(it.k, 8) * 0.05).toFixed(2)}s" aria-label="Ampliar imagem ${it.k + 1} de ${p.images.length}"><img src="${it.src}" alt="${p.title} — imagem ${it.k + 1}" loading="${it.k < 4 ? 'eager' : 'lazy'}" draggable="false"></button>`).join('') +
+      R.row.map(it => `<button class="vfig" type="button" data-k="${it.k}" style="flex:${it.ar} 1 0;aspect-ratio:${it.ar}" aria-label="Ampliar imagem ${it.k + 1} de ${p.images.length}"><img src="${it.src}" alt="${p.title} — imagem ${it.k + 1}" loading="${it.k < 4 ? 'eager' : 'lazy'}" draggable="false"></button>`).join('') +
       '</div>').join('');
+    $$('.vfig', rowsEl).forEach(f => revealIO.observe(f));
   };
+  const revealIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); } }), { root: panel, threshold: 0.15 });
   rowsEl.addEventListener('load', e => { // imagens novas sem proporção cadastrada
     const img = e.target, key = (img.getAttribute('src') || '').slice(BASE.length);
     if (img.tagName !== 'IMG' || DIM[key] || !img.naturalHeight) return;
@@ -450,19 +453,25 @@
 
   const fill = i => {
     const p = projects[i]; current = i;
-    $('#shNum').textContent = `${pad(i + 1)} / ${pad(N)}`;
-    $('#shCat').textContent = p.category;
+    const nx = projects[mod(i + 1, N)];
+    $('#shCat').textContent = [p.category, /^\d{4}$/.test(p.year) ? p.year : ''].filter(Boolean).join(' · ');
     $('#shTitle').textContent = p.title;
     $('#shStatement').textContent = p.statement;
-    $('#shDesc').textContent = p.description;
-    $('#shRole').innerHTML = p.role.split(' · ').map(r => `<span>${r}</span>`).join('');
-    $('#shYear').textContent = p.year;
-    $('#shYearRow').hidden = !/^\d{4}$/.test(p.year);
-    $('#shCount').textContent = `${p.images.length} imagens`;
+    $('#shDesc').textContent = p.description.split(/(?<=\.)\s/)[0]; // só a primeira frase
+    $('#shHero').style.backgroundImage = `url("${p.cover}")`;
+    $('#shNextTitle').textContent = nx.title;
+    $('#shNextBg').style.backgroundImage = `url("${thumb(nx.cover)}")`;
     renderRows();
-    panel.scrollTop = 0;
+    panel.scrollTop = 0; heroFx();
     root.style.setProperty('--accent', p.accent);
   };
+  // abertura: a imagem de capa desce devagar e o título some ao rolar
+  const heroFx = () => {
+    const y = panel.scrollTop, h = innerHeight;
+    $('#shHero').style.transform = `translateY(${(y * 0.35).toFixed(1)}px) scale(${(1.08 - Math.min(y / h, 1) * 0.06).toFixed(4)})`;
+    $('.cine-hero-txt').style.opacity = Math.max(0, 1 - y / (h * 0.55)).toFixed(3);
+  };
+  panel.addEventListener('scroll', heroFx, { passive: true });
   function openSheet(i) {
     track('case-' + projects[i].id, 'Case aberto: ' + projects[i].title);
     lastFocus = document.activeElement;
@@ -485,6 +494,7 @@
   };
   $$('[data-close]', sheet).forEach(b => b.addEventListener('click', closeSheet));
   $('#sheetCta').addEventListener('click', () => closeSheet());
+  $('#shNextCase').addEventListener('click', () => swapSheet(1));
   const swapSheet = d => {
     const nx = mod(current + d, N);
     if (reduce) { fill(nx); return; }
@@ -494,8 +504,6 @@
       panel.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: 'ease-out' });
     };
   };
-  $('#shPrev').addEventListener('click', () => swapSheet(-1));
-  $('#shNext').addEventListener('click', () => swapSheet(1));
 
   // lightbox
   const lb = $('#lb'), lbImg = $('#lbImg'), lbCount = $('#lbCount');
