@@ -248,7 +248,7 @@
       <div class="rc-frame glass">
         <div class="rc-img"><img src="${thumb(p.cover)}" alt="${p.title}" draggable="false" loading="${i < 3 ? 'eager' : 'lazy'}"></div>
         <i class="rc-dim" aria-hidden="true"></i>
-        <div class="rc-tag"><b>${p.title}</b><small aria-hidden="true">Ver case ↗</small></div>
+        <div class="rc-tag"><small aria-hidden="true">Ver case ↗</small></div>
       </div>
       <div class="rc-reflect" aria-hidden="true"><img src="${thumb(p.cover)}" alt="" draggable="false" loading="lazy"></div>`;
     ring.appendChild(c);

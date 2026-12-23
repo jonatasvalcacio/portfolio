@@ -766,6 +766,9 @@ h2{font-size:clamp(40px,6.4vw,96px)}
 .on-light .dock::before{opacity:.3}
 .projects .section-head .lede{max-width:52ch}
 
+.rc-tag{justify-content:flex-end}
+.ring-meta span#riCat{color:var(--accent);transition:color .6s}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   html{scroll-behavior:auto}
